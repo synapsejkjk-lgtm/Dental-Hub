@@ -1,0 +1,6 @@
+# Sandbox for agents that must read public web pages (ad checks, onboarding, market research).
+name: ascend-web
+config:
+  type: cloud
+  networking:
+    type: unrestricted

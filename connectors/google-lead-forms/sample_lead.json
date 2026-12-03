@@ -1,0 +1,19 @@
+{
+  "lead_id": "TeSter-123-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789",
+  "api_version": "1.0",
+  "form_id": 40000000000,
+  "campaign_id": 20000000000,
+  "adgroup_id": 30000000000,
+  "creative_id": 50000000000,
+  "gcl_id": "TeSter-123-gclid-Cj0KCQiA",
+  "google_key": "TEST-KEY-replace-me",
+  "is_test": false,
+  "user_column_data": [
+    {"column_name": "Full Name", "string_value": "Patricia Holmes", "column_id": "FULL_NAME"},
+    {"column_name": "User Phone", "string_value": "+447700900246", "column_id": "PHONE_NUMBER"},
+    {"column_name": "User Email", "string_value": "patricia.holmes@example.com", "column_id": "EMAIL"},
+    {"column_name": "Postal Code", "string_value": "LS6 2AB", "column_id": "POSTAL_CODE"},
+    {"column_name": "What treatment are you interested in?", "string_value": "All teeth on implants (full arch)", "column_id": "QUESTION_1"},
+    {"column_name": "When would you like to start?", "string_value": "Within 3 months", "column_id": "QUESTION_2"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "1234567890123456",
+  "created_time": "2026-11-26T18:10:00+0000",
+  "page_id": "100000000000001",
+  "form_id": "987654321000001",
+  "ad_id": "120200000000000777",
+  "ad_name": "Full Arch - Eat Again - Video 1",
+  "adset_name": "Leeds 45-70 Dentures",
+  "campaign_name": "Full Arch Leads - Nov",
+  "platform": "fb",
+  "is_organic": false,
+  "field_data": [
+    {"name": "full_name", "values": ["Graham Whitaker"]},
+    {"name": "phone_number", "values": ["+447700900999"]},
+    {"name": "email", "values": ["graham@example.com"]},
+    {"name": "which_treatment_are_you_interested_in?", "values": ["full_arch_/_all-on-4"]},
+    {"name": "how_soon_would_you_like_treatment?", "values": ["within_3_months"]},
+    {"name": "do_you_currently_wear_dentures?", "values": ["yes_-_upper_and_lower"]}
+  ],
+  "custom_disclaimer_responses": [
+    {"checkbox_key": "marketing_optin", "is_checked": "1"}
+  ]
+}

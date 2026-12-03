@@ -1,0 +1,19 @@
+# Scheduled run: Turn this week's unanswered questions into FAQ drafts for every active clinic.
+agent: ../agents/knowledge-curator.md
+environment_id: ../environments/ascend-ops.yaml
+vault_ids: ["vlt_011ChY7XkBX2z33Ejhzgw6F5"]   # vault "Ascend Clinic Growth" (holds ASCEND_DATA_KEY)
+schedule: {type: cron, expression: "10 8 * * 1", timezone: Europe/London}
+initial_events:
+  - type: user.define_outcome
+    description: |
+      Turn this week's unanswered questions into FAQ drafts for every active clinic.
+    max_iterations: 3
+    rubric:
+      type: text
+      content: |
+        STARTER RUBRIC - tune after the first runs.
+        - One file per active clinic named knowledge-drafts-<clinic_id>-<date>.md exists in /mnt/session/outputs/.
+        - Duplicate questions are grouped and ranked by frequency.
+        - Each FAQ draft is in Q: / A: format, compliant, and under 80 words.
+        - Facts not in the clinic knowledge are marked [CLINIC TO CONFIRM: ...] rather than invented.
+        - Inconsistent or outdated knowledge is listed, or the report states none was found.

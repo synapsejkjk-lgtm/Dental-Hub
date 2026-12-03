@@ -1,0 +1,5 @@
+secrets/
+make/.secrets/
+make/secrets_local.py
+__pycache__/
+*.pyc

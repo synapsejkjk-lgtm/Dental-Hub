@@ -1,0 +1,20 @@
+# Scheduled run: Write today's morning briefing for every active clinic.
+agent: ../agents/morning-briefing.md
+environment_id: ../environments/ascend-ops.yaml
+vault_ids: ["vlt_011ChY7XkBX2z33Ejhzgw6F5"]   # vault "Ascend Clinic Growth" (holds ASCEND_DATA_KEY)
+schedule: {type: cron, expression: "25 7 * * 1-6", timezone: Europe/London}
+initial_events:
+  - type: user.define_outcome
+    description: |
+      Write today's morning briefing for every active clinic.
+    max_iterations: 3
+    rubric:
+      type: text
+      content: |
+        STARTER RUBRIC - tune after the first runs.
+        - One file per active clinic named briefing-<clinic_id>-<date>.md exists in /mnt/session/outputs/.
+        - Each file has the five sections: Call first, Today's consultations, Needs a human, Plans waiting, Yesterday in numbers.
+        - Every overdue callback and every chat with the AI paused appears in the report.
+        - Each section lists at most 5 items, most urgent first, or says Nothing today.
+        - No phone numbers, email addresses or full conversations appear anywhere.
+        - Every number matches the API data; the report states it if a data call failed.

@@ -1,0 +1,20 @@
+# Scheduled run: Audit the last 24 hours of conversations for every active clinic.
+agent: ../agents/conversation-qa.md
+environment_id: ../environments/ascend-ops.yaml
+vault_ids: ["vlt_011ChY7XkBX2z33Ejhzgw6F5"]   # vault "Ascend Clinic Growth" (holds ASCEND_DATA_KEY)
+schedule: {type: cron, expression: "40 21 * * *", timezone: Europe/London}
+initial_events:
+  - type: user.define_outcome
+    description: |
+      Audit the last 24 hours of conversations for every active clinic.
+    max_iterations: 3
+    rubric:
+      type: text
+      content: |
+        STARTER RUBRIC - tune after the first runs.
+        - One file per active clinic named qa-<clinic_id>-<date>.md exists in /mnt/session/outputs/.
+        - Urgent compliance issues (banned claims, diagnosis, finance beyond approved wording, mishandled emergency or STOP) are listed first, each with the exact quote and a corrected wording - or the report states there were none.
+        - Every factual claim flagged as inaccurate cites what the clinic knowledge actually says.
+        - Missed booking opportunities and unanswered patient replies are listed with lead keys.
+        - The report ends with a score out of 100 and exactly three prioritised fixes.
+        - No phone numbers, email addresses or full conversations appear anywhere.

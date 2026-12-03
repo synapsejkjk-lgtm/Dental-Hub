@@ -1,0 +1,20 @@
+# Scheduled run: Write last month's performance commentary for every active clinic.
+agent: ../agents/monthly-report-writer.md
+environment_id: ../environments/ascend-ops.yaml
+vault_ids: ["vlt_011ChY7XkBX2z33Ejhzgw6F5"]   # vault "Ascend Clinic Growth" (holds ASCEND_DATA_KEY)
+schedule: {type: cron, expression: "15 8 1 * *", timezone: Europe/London}
+initial_events:
+  - type: user.define_outcome
+    description: |
+      Write last month's performance commentary for every active clinic.
+    max_iterations: 3
+    rubric:
+      type: text
+      content: |
+        STARTER RUBRIC - tune after the first runs.
+        - One file per active clinic named monthly-<clinic_id>-<YYYY-MM>.md exists in /mnt/session/outputs/.
+        - It has the sections Headline, What happened, Why, Three recommendations, Watch list.
+        - Every number comes from the /metrics API for last month and the month before; month-on-month changes are stated.
+        - Exactly three recommendations, each specific, measurable and with an owner.
+        - Under 600 words; no jargon; no outcome promises or banned claims.
+        - Where data is insufficient the report says so instead of speculating.

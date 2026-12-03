@@ -1,0 +1,8 @@
+# Sandbox for agents that only read Ascend data. No open internet.
+name: ascend-ops
+config:
+  type: cloud
+  networking:
+    type: limited
+    allowed_hosts: [dental-hub-inbox.lovable.app]
+    allow_package_managers: true
